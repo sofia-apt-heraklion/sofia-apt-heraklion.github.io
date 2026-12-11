@@ -1315,3 +1315,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   addEventListener("load", place);
   place();
 })();
+
+/* ---------- logo (and any link to #top): back to the very top of the page ---------- */
+document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  const nav = document.querySelector(".nav");
+  if (nav && nav.classList.contains("open")) { const mb = document.getElementById("menuBtn"); if (mb) mb.click(); }
+  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+}));
