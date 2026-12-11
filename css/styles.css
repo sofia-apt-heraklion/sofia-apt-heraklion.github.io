@@ -1054,3 +1054,16 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 
 /* top bar: one step darker while scrolling so it stands apart from the page */
 .nav.scrolled{background:rgba(236,230,220,.94);border-bottom-color:#ddd4c6}
+
+/* direct booking first: green "book direct" button and call button; Airbnb only as a quiet link */
+.btn.direct{background:#4f6f5f;border-color:#4f6f5f;color:#fff}
+.apt .ctas .btn,.btn.direct{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.alt-airbnb{margin:10px 0 0;font-size:.85rem;color:var(--soft)}
+.alt-airbnb a{color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.alt-airbnb a:hover{color:var(--ink)}
+@media (max-width:860px){
+  .bookbar .bb-direct{background:#4f6f5f}
+  .bookbar .bb-ic{flex:0 0 52px;display:flex;align-items:center;justify-content:center}
+  .bookbar .bb-ic .ic{width:22px;height:22px}
+}
+@media (max-width:560px){.apt .ctas .btn{flex:1 1 100%}}

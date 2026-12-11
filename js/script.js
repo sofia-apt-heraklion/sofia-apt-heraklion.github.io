@@ -67,7 +67,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const mo = new MutationObserver((ms) => { if (!D) return; ms.forEach((m) => { if (m.type === "characterData") { done.delete(m.target); trNode(m.target); } else if (m.type === "attributes") trNode(m.target); else m.addedNodes.forEach(trNode); }); });
   function loadDict(l) {
     if (window.I18N) return Promise.resolve(window.I18N[l]);
-    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=12"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=13"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
   }
   async function setLang(l, save) {
     if (!LANGS[l]) l = "en";
@@ -1279,7 +1279,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   }, { passive: true });
 })();
 
-/* ---------- hero contact card: centred between the end of the −10% button (or of any text on the same rows) and the right edge of the photo ---------- */
+/* ---------- hero contact card: centred between the end of the −10% button (or of any text on the same rows) and the right edge of the photo below the hero ---------- */
 (() => {
   const card = document.querySelector(".hero-contact"), hero = document.querySelector(".hero"), badge = document.querySelector(".save-badge");
   if (!card || !hero || !badge) return;
@@ -1298,10 +1298,12 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
       [...rg.getClientRects()].forEach((r) => { if (overlaps(r)) left = Math.max(left, r.right); });
     });
     document.querySelectorAll(".hero-badges > *, .hero-ctas > *").forEach((el) => { const r = el.getBoundingClientRect(); if (overlaps(r)) left = Math.max(left, r.right); });
-    const right = h.right;
+    // right limit: the right edge of the Sofia 264 photo just below the hero (same edge as the page content)
+    const below = document.querySelector(".choose .card:last-of-type");
+    const right = below ? below.getBoundingClientRect().right : h.right;
     let x = (left + right) / 2 - c.width / 2;
     x = Math.max(x, left + GAP);                 // never on top of the text
-    x = Math.min(x, right - c.width - 16);       // never past the photo
+    x = Math.min(x, h.right - c.width - 16);     // never past the big photo
     card.style.right = "auto";
     card.style.left = Math.round(x - parent.getBoundingClientRect().left) + "px";
   }
