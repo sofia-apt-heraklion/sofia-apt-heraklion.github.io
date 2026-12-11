@@ -1010,3 +1010,6 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 .hc-btn.hc-book{flex-basis:100%;justify-content:center;min-height:44px;font-size:.92rem}
 .hero-contact{max-width:min(100%,400px)}
 @media (min-width:1200px){.hero-contact{width:340px}}
+/* softer, more see-through card */
+.hero-contact{background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.hc-btn{background:rgba(255,255,255,.38);border-color:rgba(31,30,28,.2)}
