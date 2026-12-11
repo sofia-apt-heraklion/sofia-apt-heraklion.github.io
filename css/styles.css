@@ -1096,3 +1096,15 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
   linear-gradient(180deg,rgba(20,18,16,.18) 0%,rgba(20,18,16,.08) 35%,rgba(20,18,16,.72) 100%)}
 .hero h1,.hero .lead,.hero .eyebrow{text-shadow:0 1px 18px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.18)}
 @media (max-width:860px){.hero-shade{background:linear-gradient(180deg,rgba(20,18,16,.34) 0%,rgba(20,18,16,.28) 45%,rgba(20,18,16,.72) 100%)}}
+
+/* contact strip: quieter look and a gentler, slower pulse */
+@keyframes hcPulseSoft{
+  0%{box-shadow:0 6px 18px rgba(0,0,0,.10),0 0 0 0 rgba(255,255,255,.38)}
+  70%{box-shadow:0 6px 18px rgba(0,0,0,.10),0 0 0 10px rgba(255,255,255,0)}
+  100%{box-shadow:0 6px 18px rgba(0,0,0,.10),0 0 0 0 rgba(255,255,255,0)}
+}
+.hero-contact{background:rgba(255,255,255,.36);border-color:rgba(255,255,255,.42);box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.hero-text>.hero-contact{animation:rise .9s cubic-bezier(.2,.7,.2,1) .48s both,hcPulseSoft 3.6s ease-out 1.6s infinite}
+.hc-phone .ic{animation-duration:3.6s}
+.hc-btn{background:rgba(255,255,255,.42);border-color:rgba(31,30,28,.18)}
+@media (prefers-reduced-motion:reduce){.hero-text>.hero-contact{animation:none}}
