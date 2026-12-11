@@ -1027,3 +1027,17 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 @media (max-width:1365px){.nav-call{width:40px;padding:0;justify-content:center}.nav-call .nc-num{display:none}}
 @media (min-width:1000px){#navLinks .nl-t{white-space:nowrap}}
 @media (max-width:1365px){#shareBtn{display:none}}
+/* contact card: green frame and green pulse, in the colour of the Book online button */
+.hero-contact{border:2px solid rgba(79,111,95,.85)}
+@keyframes hcPulseG{
+  0%{box-shadow:0 8px 24px rgba(0,0,0,.12),0 0 0 0 rgba(79,111,95,.7)}
+  70%{box-shadow:0 8px 24px rgba(0,0,0,.12),0 0 0 16px rgba(79,111,95,0)}
+  100%{box-shadow:0 8px 24px rgba(0,0,0,.12),0 0 0 0 rgba(79,111,95,0)}
+}
+.hero-text>.hero-contact{animation:rise .9s cubic-bezier(.2,.7,.2,1) .48s both,hcPulseG 2.4s ease-out 1.6s infinite}
+@media (prefers-reduced-motion:reduce){.hero-text>.hero-contact{animation:none}}
+/* hero text never touches the top bar, however long the title is */
+.hero-text{padding-top:36px}
+@media (max-width:860px){.hero-text{padding-top:28px}}
+/* language button: easier to tap on touch screens */
+@media (pointer:coarse){.lang{min-height:38px}}
