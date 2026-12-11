@@ -1013,3 +1013,17 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 /* softer, more see-through card */
 .hero-contact{background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .hc-btn{background:rgba(255,255,255,.38);border-color:rgba(31,30,28,.2)}
+
+/* hero image: its parallax size is set from the start, so it never jumps while the page loads */
+@media (prefers-reduced-motion:no-preference){.hero-img{top:-14%;height:114%}}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* landscape tablets and small laptops: contact card on the right too, text column narrower */
+@media (min-width:1024px) and (max-width:1199px){
+  .hero-text{position:relative;padding-right:392px}
+  .hero-contact{position:absolute;right:24px;bottom:64px;margin:0;width:340px}
+}
+/* top bar: on medium screens the call button is the phone icon only, so the menu stays on one line */
+@media (max-width:1279px){.nav-call{width:40px;padding:0;justify-content:center}.nav-call .nc-num{display:none}}
+@media (max-width:1365px){.nav-call{width:40px;padding:0;justify-content:center}.nav-call .nc-num{display:none}}
+@media (min-width:1000px){#navLinks .nl-t{white-space:nowrap}}
+@media (max-width:1365px){#shareBtn{display:none}}
