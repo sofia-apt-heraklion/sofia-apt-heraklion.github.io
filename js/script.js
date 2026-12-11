@@ -331,7 +331,7 @@ document.querySelectorAll("[data-mail]").forEach((a) => a.addEventListener("clic
   location.href = mailto(t(`Question about ${apt}`, `Ερώτηση για το ${apt}`), t(`Hello Sofia,\n\nI have a question about ${apt}:\n\n`, `Γεια σας Σοφία,\n\nΘα ήθελα να ρωτήσω για το ${apt}:\n\n`));
 }));
 async function share(hash) {
-  const url = location.href.split("#")[0] + (hash || "");
+  const url = ((document.querySelector('link[rel="canonical"]') || {}).href || (location.origin + location.pathname)) + (hash || "");
   const data = { title: "Sofia Apartments · Heraklion", text: t("Two lovely apartments in Heraklion, Crete", "Δύο υπέροχα διαμερίσματα στο Ηράκλειο"), url };
   try {
     if (navigator.share) { await navigator.share(data); return; }
@@ -649,7 +649,7 @@ form.addEventListener("submit", async (e) => {
 /* ---------- vCard ---------- */
 document.getElementById("vcardBtn").addEventListener("click", () => {
   const v = ["BEGIN:VCARD", "VERSION:3.0", "N:;Sofia Apartments;;;", "FN:Sofia Apartments · Heraklion", "TEL;TYPE=CELL:" + PHONE, "NOTE:Bookings by email preferred. SMS or Viber " + PHONE + " also welcome. Check-in from 15:00, check-out 11:00.", "EMAIL:" + EMAIL,
-    "ADR;TYPE=WORK:;;Athinas 26;Heraklion;Crete;;Greece", "URL:" + location.href.split("#")[0], "END:VCARD"].join("\r\n");
+    "ADR;TYPE=WORK:;;Athinas 26;Heraklion;Crete;;Greece", "URL:" + ((document.querySelector('link[rel="canonical"]') || {}).href || (location.origin + location.pathname)), "END:VCARD"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" }));
   a.download = "Sofia-Apartments.vcf"; document.body.appendChild(a); a.click(); a.remove();
@@ -659,7 +659,7 @@ document.getElementById("vcardBtn").addEventListener("click", () => {
 window.addEventListener("load", () => {
   const box = document.querySelector(".qr");
   try {
-    if (window.QRCode && location.protocol.startsWith("http")) new QRCode(document.getElementById("qr"), { text: location.href.split("#")[0], width: 264, height: 264, colorDark: "#23211f", colorLight: "#ffffff" });
+    if (window.QRCode && location.protocol.startsWith("http")) new QRCode(document.getElementById("qr"), { text: (document.querySelector('link[rel="canonical"]') || {}).href || (location.origin + location.pathname), width: 264, height: 264, colorDark: "#23211f", colorLight: "#ffffff" });
     else box.hidden = true;
   } catch (e) { box.hidden = true; }
 });
