@@ -3,7 +3,7 @@
    Run: node scripts/build_langs.js   (the "Build language pages" GitHub Action runs it on every change) */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
-const SITE = "https://sofia-apt-heraklion.github.io/";
+const SITE = "https://sofia-apartments-heraklion.gr/";
 let src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8"), ctx);

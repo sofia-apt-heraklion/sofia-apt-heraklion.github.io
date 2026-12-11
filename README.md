@@ -1,6 +1,6 @@
 # Sofia Apartments · Heraklion
 
-Website for **Sofia 164** and **Sofia 264**, live at <https://sofia-apt-heraklion.github.io>.
+Website for **Sofia 164** and **Sofia 264**, live at <https://sofia-apartments-heraklion.gr>.
 Plain HTML/CSS/JS, with no build step, hosted free on GitHub Pages.
 
 ## Folders

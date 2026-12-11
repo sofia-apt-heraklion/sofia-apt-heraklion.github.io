@@ -167,3 +167,6 @@ window.I18N.it.text["Call us"]="Chiamateci";
 window.I18N.de.html["Two calm apartments in Heraklion, steps from the park"]="Zwei ruhige Wohnungen in Heraklion, nur Schritte vom Park";
 window.I18N.fr.html["Two calm apartments in Heraklion, steps from the park"]="Deux appartements calmes à Héraklion, à deux pas du parc";
 window.I18N.it.html["Two calm apartments in Heraklion, steps from the park"]="Due appartamenti tranquilli a Heraklion, a due passi dal parco";
+window.I18N.fr.html["Heraklion"]="Héraklion";
+window.I18N.de.html["Heraklion"]="Heraklion";
+window.I18N.it.html["Heraklion"]="Heraklion";

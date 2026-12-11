@@ -1032,3 +1032,22 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 @media (max-width:860px){.hero-text{padding-top:28px}}
 /* language button: easier to tap on touch screens */
 @media (pointer:coarse){.lang{min-height:38px}}
+/* top bar: "Heraklion" next to the logo (under it on small screens) */
+.brand{position:relative;display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-city{font:600 .74rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#946b34;padding-left:12px;border-left:1px solid var(--line);white-space:nowrap}
+@media (max-width:1535px){.brand{padding-bottom:9px}
+  .brand-city{display:block;position:absolute;left:31%;bottom:-1px;padding:0;border:0;font-size:.56rem;letter-spacing:.26em}}
+@media (max-width:860px){.brand{flex-shrink:1;min-width:0}.brand img{min-width:0}}
+/* menu: the section you are reading is clearly marked */
+.nav-links a{border-radius:99px;transition:color .2s,background .2s}
+.nav-links a.active{color:#2f4a3d;background:rgba(79,111,95,.14);font-weight:600}
+@media (min-width:861px){.nav-links a{padding:6px 12px;margin:0 -4px}.nav-links a::after{display:none}}
+@media (max-width:860px){.nav-links a.active{background:rgba(79,111,95,.12);box-shadow:inset 3px 0 0 #4f6f5f}}
+/* contact section: phone as a main option too */
+.contact .pref-grid .pref-tel{grid-column:1/-1}
+.brand .brand-city,.brand .brand-city span{font-style:normal;font-family:var(--sans);font-weight:600;color:#946b34}
+@media (min-width:861px) and (max-width:1535px){.brand-city{font-size:.62rem}}
+@media (min-width:861px) and (max-width:1279px){.nav-links a{padding:5px 7px;margin:0 -5px}}
+@media (max-width:1279px){.brand{flex-shrink:1;min-width:0}.brand img{min-width:0;object-fit:contain;object-position:left center}}
+@media (min-width:861px) and (max-width:999px){.nav-links a{padding:4px 5px;margin:0 -4px}}
+@media (min-width:861px) and (max-width:999px){.brand-city{font-size:.5rem;letter-spacing:.22em}}

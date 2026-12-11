@@ -67,7 +67,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const mo = new MutationObserver((ms) => { if (!D) return; ms.forEach((m) => { if (m.type === "characterData") { done.delete(m.target); trNode(m.target); } else if (m.type === "attributes") trNode(m.target); else m.addedNodes.forEach(trNode); }); });
   function loadDict(l) {
     if (window.I18N) return Promise.resolve(window.I18N[l]);
-    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=11"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=12"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
   }
   async function setLang(l, save) {
     if (!LANGS[l]) l = "en";
@@ -276,7 +276,10 @@ function onScroll() {
   const y = window.scrollY;
   nav.classList.toggle("scrolled", y > 20);
   let cur = -1;
-  sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.35) cur = i; });
+  // the section that most recently passed the reading line (sections are not in menu order on the page)
+  let best = -Infinity;
+  sections.forEach((s, i) => { if (!s) return; const t = s.getBoundingClientRect().top; if (t < window.innerHeight * 0.35 && t > best) { best = t; cur = i; } });
+  const last = document.getElementById("contact"); if (last && last.getBoundingClientRect().top < window.innerHeight * 0.35) cur = -1;
   links.forEach((a, i) => a.classList.toggle("active", i === cur));
   const contact = document.getElementById("contact").getBoundingClientRect().top;
   bookbar.classList.toggle("show", y > window.innerHeight * 0.6 && contact > window.innerHeight * 0.8);
