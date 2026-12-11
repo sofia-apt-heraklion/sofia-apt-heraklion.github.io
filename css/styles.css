@@ -1051,3 +1051,6 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 @media (max-width:1279px){.brand{flex-shrink:1;min-width:0}.brand img{min-width:0;object-fit:contain;object-position:left center}}
 @media (min-width:861px) and (max-width:999px){.nav-links a{padding:4px 5px;margin:0 -4px}}
 @media (min-width:861px) and (max-width:999px){.brand-city{font-size:.5rem;letter-spacing:.22em}}
+
+/* top bar: one step darker while scrolling so it stands apart from the page */
+.nav.scrolled{background:rgba(236,230,220,.94);border-bottom-color:#ddd4c6}
