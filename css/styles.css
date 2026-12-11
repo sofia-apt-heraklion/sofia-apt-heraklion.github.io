@@ -1079,3 +1079,9 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
   .hero-contact .hc-btn.hc-book{flex-basis:auto;min-height:40px}
 }
 @media (min-width:1200px){.hero-contact .hc-row{flex-wrap:nowrap}}
+/* apartment videos: right edge in line with the photos above (two-column layout) */
+@media (min-width:861px){
+  .apt .media{display:flex;flex-direction:column;align-items:flex-end}
+  .apt .media video{margin:0}
+  .apt .media .caption{width:100%;max-width:360px}
+}
