@@ -1089,3 +1089,10 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 /* apartment pages: the other apartment as one card */
 .choose.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin:56px auto 8px}
 .choose.one>.eyebrow{margin:0 0 -6px;color:#946b34;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+
+/* hero: a soft tint behind the title and text so they read well on bright parts of the photo */
+.hero-shade{background:
+  linear-gradient(90deg,rgba(20,18,16,.42) 0%,rgba(20,18,16,.30) 40%,rgba(20,18,16,.06) 72%,rgba(20,18,16,0) 100%),
+  linear-gradient(180deg,rgba(20,18,16,.18) 0%,rgba(20,18,16,.08) 35%,rgba(20,18,16,.72) 100%)}
+.hero h1,.hero .lead,.hero .eyebrow{text-shadow:0 1px 18px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.18)}
+@media (max-width:860px){.hero-shade{background:linear-gradient(180deg,rgba(20,18,16,.34) 0%,rgba(20,18,16,.28) 45%,rgba(20,18,16,.72) 100%)}}
