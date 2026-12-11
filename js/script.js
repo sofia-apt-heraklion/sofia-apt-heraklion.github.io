@@ -1279,42 +1279,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   }, { passive: true });
 })();
 
-/* ---------- hero contact card: centred between the end of the −10% button (or of any text on the same rows) and the right edge of the photo below the hero ---------- */
-(() => {
-  const card = document.querySelector(".hero-contact"), hero = document.querySelector(".hero"), badge = document.querySelector(".save-badge");
-  if (!card || !hero || !badge) return;
-  const mq = matchMedia("(min-width:1024px)");
-  const GAP = 24;
-  function place() {
-    card.style.left = ""; card.style.right = "";
-    if (!mq.matches) return;
-    const c = card.getBoundingClientRect(), h = hero.getBoundingClientRect(), parent = card.offsetParent;
-    if (!parent) return;
-    // left limit: the −10% button, and any text line or button that sits on the same rows as the card
-    let left = badge.getBoundingClientRect().right;
-    const overlaps = (r) => r.width > 0 && r.bottom > c.top && r.top < c.bottom;
-    document.querySelectorAll(".hero-text > h1, .hero-text > .lead, .hero-text > .eyebrow").forEach((el) => {
-      const rg = document.createRange(); rg.selectNodeContents(el);
-      [...rg.getClientRects()].forEach((r) => { if (overlaps(r)) left = Math.max(left, r.right); });
-    });
-    document.querySelectorAll(".hero-badges > *, .hero-ctas > *").forEach((el) => { const r = el.getBoundingClientRect(); if (overlaps(r)) left = Math.max(left, r.right); });
-    // right limit: the right edge of the Sofia 264 photo just below the hero (same edge as the page content)
-    const below = document.querySelector(".choose .card:last-of-type");
-    const right = below ? below.getBoundingClientRect().right : h.right;
-    let x = (left + right) / 2 - c.width / 2;
-    x = Math.max(x, left + GAP);                 // never on top of the text
-    x = Math.min(x, h.right - c.width - 16);     // never past the big photo
-    card.style.right = "auto";
-    card.style.left = Math.round(x - parent.getBoundingClientRect().left) + "px";
-  }
-  let t; const later = () => { clearTimeout(t); t = setTimeout(place, 60); };
-  addEventListener("resize", later);
-  mq.addEventListener ? mq.addEventListener("change", later) : mq.addListener(later);
-  document.addEventListener("langchange", () => setTimeout(place, 120));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  addEventListener("load", place);
-  place();
-})();
 
 /* ---------- logo (and any link to #top): back to the very top of the page ---------- */
 document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("click", (e) => {
