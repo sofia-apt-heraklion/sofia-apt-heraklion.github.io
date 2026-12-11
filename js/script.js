@@ -67,7 +67,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const mo = new MutationObserver((ms) => { if (!D) return; ms.forEach((m) => { if (m.type === "characterData") { done.delete(m.target); trNode(m.target); } else if (m.type === "attributes") trNode(m.target); else m.addedNodes.forEach(trNode); }); });
   function loadDict(l) {
     if (window.I18N) return Promise.resolve(window.I18N[l]);
-    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=10"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=11"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
   }
   async function setLang(l, save) {
     if (!LANGS[l]) l = "en";

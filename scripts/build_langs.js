@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://sofia-apt-heraklion.github.io/";
-const src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+let src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8"), ctx);
 const I18N = ctx.window.I18N;
@@ -59,10 +59,40 @@ function translate(html, dict) {
   return { html: out + html.slice(pos), missing };
 }
 
+
+// FAQ structured data (FAQPage) built from the visible questions and answers of each language
+function dropLang(html, cls) {            // remove every element with class `cls` (the other language)
+  const open = new RegExp(`<([a-zA-Z][\\w-]*)\\b[^>]*\\bclass="(?:[^"]*\\s)?${cls}(?:\\s[^"]*)?"[^>]*>`, "g");
+  let out = "", pos = 0, m;
+  while ((m = open.exec(html))) {
+    const tag = m[1].toLowerCase(); if (VOID.test(tag)) continue;
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi"); re.lastIndex = m.index + m[0].length;
+    let depth = 1, end = -1, t;
+    while ((t = re.exec(html))) { if (t[1]) { if (--depth === 0) { end = re.lastIndex; break; } } else if (!t[0].endsWith("/>")) depth++; }
+    if (end < 0) continue;
+    out += html.slice(pos, m.index); pos = end; open.lastIndex = end;
+  }
+  return out + html.slice(pos);
+}
+const plain = (s) => s.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").replace(/\s+([.,)])/g, "$1").trim();
+function faqLd(html, other, lang) {
+  const sec = html.match(/<section[^>]*id="faq"[\s\S]*?<\/section>/); if (!sec) return null;
+  const block = dropLang(sec[0], other), items = [];
+  const re = /<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g; let m;
+  while ((m = re.exec(block))) { const q = plain(m[1]), a = plain(m[2]); if (q && a) items.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }); }
+  return items.length ? JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: items }) : null;
+}
+const setFaq = (html, json) => json ? html.replace(/<script type="application\/ld\+json" id="ld-faq">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="ld-faq">${json.replace(/</g, "\\u003c")}</script>`) : html;
+
+// keep the English page's FAQ data in step with its questions
+{ const upd = setFaq(src, faqLd(src, "el", "en"));
+  if (upd !== src) { fs.writeFileSync(path.join(ROOT, "index.html"), upd); console.log("index.html FAQ data updated"); } }
+
 for (const l of ["el", "de", "fr", "it"]) {
   let h = src, missing = 0;
   if (l !== "el") { const r = translate(h, I18N[l]); h = r.html; missing = r.missing; }
   h = translateAttrs(h, l);
+  h = setFaq(h, faqLd(h, l === "el" ? "en" : "el", l));
   const M = META[l], url = SITE + l + "/";
   h = h.replace(/<html lang="en">/, `<html lang="${l}" data-page-lang="${l}" data-root="../">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${M.title}</title>`)

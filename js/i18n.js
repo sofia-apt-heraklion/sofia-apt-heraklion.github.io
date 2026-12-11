@@ -164,3 +164,6 @@ window.I18N.fr.html["Call or message us"]="Appelez-nous ou écrivez-nous";
 window.I18N.fr.text["Call us"]="Appelez-nous";
 window.I18N.it.html["Call or message us"]="Chiamateci o scriveteci";
 window.I18N.it.text["Call us"]="Chiamateci";
+window.I18N.de.html["Two calm apartments in Heraklion, steps from the park"]="Zwei ruhige Wohnungen in Heraklion, nur Schritte vom Park";
+window.I18N.fr.html["Two calm apartments in Heraklion, steps from the park"]="Deux appartements calmes à Héraklion, à deux pas du parc";
+window.I18N.it.html["Two calm apartments in Heraklion, steps from the park"]="Due appartamenti tranquilli a Heraklion, a due passi dal parco";
