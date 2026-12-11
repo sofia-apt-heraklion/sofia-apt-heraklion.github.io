@@ -7,6 +7,7 @@ on:
       - "index.html"          # rebuild el/ de/ fr/ it/ when the main page
       - "js/i18n.js"          # or the translations change
       - "scripts/build_langs.js"
+      - "scripts/build_apts.js"
 
 permissions:
   contents: write
@@ -21,9 +22,11 @@ jobs:
           node-version: 20
       - name: Build el/ de/ fr/ it/ from index.html
         run: node scripts/build_langs.js
+      - name: Build the apartment pages (sofia-164/, sofia-264/ in every language)
+        run: node scripts/build_apts.js
       - name: Save if changed
         run: |
           git config user.name "langs-bot"
           git config user.email "langs-bot@users.noreply.github.com"
-          git add el de fr it
+          git add el de fr it sofia-164 sofia-264
           git diff --cached --quiet || (git commit -m "Update language pages" && git pull --rebase && git push)

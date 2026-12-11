@@ -1085,3 +1085,7 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
   .apt .media video{margin:0}
   .apt .media .caption{width:100%;max-width:360px}
 }
+
+/* apartment pages: the other apartment as one card */
+.choose.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin:56px auto 8px}
+.choose.one>.eyebrow{margin:0 0 -6px;color:#946b34;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}

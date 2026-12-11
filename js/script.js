@@ -86,7 +86,8 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const open = (o) => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
   btn.addEventListener("click", (e) => { e.stopPropagation(); open(menu.hidden); });
   // each language has its own page: / (English), /el/, /de/, /fr/, /it/
-  const urlFor = (l) => new URL(ROOT + (l === "en" ? "" : l + "/"), location.href).href + location.hash;
+  const SUB = document.documentElement.dataset.sub || "";              // "sofia-164/" on an apartment page
+  const urlFor = (l) => new URL(ROOT + (l === "en" ? "" : l + "/") + SUB, location.href).href + location.hash;
   menu.addEventListener("click", (e) => {
     const b = e.target.closest("[data-lang]"); if (!b) return; open(false);
     const l = b.dataset.lang; try { localStorage.setItem("lang", l); } catch (err) {}
@@ -270,7 +271,7 @@ document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("cli
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false); });
 addEventListener("resize", () => { if (innerWidth > 860 && nav.classList.contains("open")) setMenu(false); });
 const links = [...document.querySelectorAll(".nav-links > a")];
-const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+const sections = links.map((a) => { const h = a.getAttribute("href") || ""; return h.startsWith("#") && h.length > 1 ? document.getElementById(h.slice(1)) : null; });   // links to other pages have no section here
 const bookbar = document.getElementById("bookbar");
 function onScroll() {
   const y = window.scrollY;
