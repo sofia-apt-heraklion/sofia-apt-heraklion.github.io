@@ -958,3 +958,34 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 .row2+.fld-err{margin:-6px 0 12px}
 .fld-err .sug{border:0;background:#f6e6dc;color:#7d2f1e;font:600 .82rem var(--sans);padding:3px 8px;border-radius:8px;cursor:pointer;text-decoration:underline}
 .bform input.err,.bform textarea.err,.bform .stepper:has(input.err){border-color:#c0533a}
+
+/* ---------- call button in the top bar + contact strip in the hero ---------- */
+.nav-call{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;height:40px;padding:0 14px;border-radius:99px;background:var(--dark);color:#fff;text-decoration:none;font:600 .88rem var(--sans);white-space:nowrap;margin-left:10px}
+.nav-call .ic{width:17px;height:17px}
+.nav-call:hover{opacity:.9}
+.hero-ctas .btn .ic{width:17px;height:17px;vertical-align:-3px;margin-right:8px}
+.hero-contact{margin-top:22px;display:inline-flex;flex-direction:column;gap:8px;padding:14px 16px;background:rgba(20,20,19,.38);border:1px solid rgba(255,255,255,.28);border-radius:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:100%;box-sizing:border-box}
+.hc-label{margin:0;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.hc-phone{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 clamp(1.35rem,4.6vw,1.7rem)/1.15 var(--sans);letter-spacing:.01em;white-space:nowrap;min-height:44px}
+.hc-phone .ic{width:24px;height:24px;flex-shrink:0}
+.hc-phone:hover{text-decoration:underline;text-underline-offset:4px}
+.hc-row{display:flex;flex-wrap:wrap;gap:8px}
+.hc-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:600 .85rem var(--sans);max-width:100%;overflow-wrap:anywhere}
+.hc-btn .ic{width:16px;height:16px;flex-shrink:0}
+.hc-btn:hover{background:rgba(255,255,255,.14)}
+@media (max-width:860px){.nav-call{margin-left:auto}.nav-call+.menu-btn{margin-left:8px}}
+@media (max-width:560px){.nav-call{width:40px;padding:0;justify-content:center}.nav-call .nc-num{display:none}}
+@media (max-width:420px){.nav-call{width:38px;height:38px;margin-left:auto}}
+@media (max-width:380px){.hc-btn{padding:0 11px;font-size:.8rem}}
+/* phones: room for the logo; booking + phone right under the title */
+@media (max-width:560px){#shareBtn{display:none}}
+@media (max-width:860px){
+  .hero-text{display:flex;flex-direction:column}
+  .hero-text>.eyebrow{order:0}.hero-text>h1{order:1}.hero-text>.hero-ctas{order:2;margin-top:14px}.hero-text>.hero-contact{order:3;margin-top:14px;align-self:flex-start}
+  .hero-text>.lead{order:4;margin-top:18px}.hero-text>.hero-badges{order:5}.hero-text>.freewk{order:6}
+}
+/* large screens: contact card on the right, inside the first screen */
+@media (min-width:1200px){
+  .hero-text{position:relative}
+  .hero-contact{position:absolute;right:24px;bottom:64px;margin:0;width:340px}
+}

@@ -73,7 +73,8 @@
   "minus": "μείον",
   "plus": "συν",
   "Country code": "Κωδικός χώρας",
-  "Mobile phone": "Κινητό τηλέφωνο"
+  "Mobile phone": "Κινητό τηλέφωνο",
+  "Call us": "Καλέστε μας"
  },
  "de": {
   "4K Smart TV and full-length mirror": "4K-Smart-TV und Ganzkörperspiegel",
@@ -149,7 +150,8 @@
   "minus": "weniger",
   "plus": "mehr",
   "Country code": "Ländervorwahl",
-  "Mobile phone": "Handynummer"
+  "Mobile phone": "Handynummer",
+  "Call us": "Rufen Sie uns an"
  },
  "fr": {
   "4K Smart TV and full-length mirror": "Smart TV 4K et miroir en pied",
@@ -225,7 +227,8 @@
   "minus": "moins",
   "plus": "plus",
   "Country code": "Indicatif du pays",
-  "Mobile phone": "Téléphone portable"
+  "Mobile phone": "Téléphone portable",
+  "Call us": "Appelez-nous"
  },
  "it": {
   "4K Smart TV and full-length mirror": "Smart TV 4K e specchio a figura intera",
@@ -301,6 +304,7 @@
   "minus": "meno",
   "plus": "più",
   "Country code": "Prefisso internazionale",
-  "Mobile phone": "Cellulare"
+  "Mobile phone": "Cellulare",
+  "Call us": "Chiamateci"
  }
 }

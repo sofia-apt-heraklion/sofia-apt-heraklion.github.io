@@ -158,3 +158,9 @@ window.I18N.it.text["This email address does not seem to exist. Please check it.
 window.I18N.it.text["Please check the form"]="Controllate il modulo";
 window.I18N.it.text["Please choose your dates"]="Scegliete le date";
 window.I18N.it.text["Check-out must be after check-in"]="La partenza deve essere dopo l’arrivo";
+window.I18N.de.html["Call or message us"]="Rufen Sie an oder schreiben Sie uns";
+window.I18N.de.text["Call us"]="Rufen Sie uns an";
+window.I18N.fr.html["Call or message us"]="Appelez-nous ou écrivez-nous";
+window.I18N.fr.text["Call us"]="Appelez-nous";
+window.I18N.it.html["Call or message us"]="Chiamateci o scriveteci";
+window.I18N.it.text["Call us"]="Chiamateci";

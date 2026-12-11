@@ -67,7 +67,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const mo = new MutationObserver((ms) => { if (!D) return; ms.forEach((m) => { if (m.type === "characterData") { done.delete(m.target); trNode(m.target); } else if (m.type === "attributes") trNode(m.target); else m.addedNodes.forEach(trNode); }); });
   function loadDict(l) {
     if (window.I18N) return Promise.resolve(window.I18N[l]);
-    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=9"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=10"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
   }
   async function setLang(l, save) {
     if (!LANGS[l]) l = "en";
@@ -1063,7 +1063,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
     const r = box.getBoundingClientRect();
     let x, y;
     if (ev && ev.clientX != null) { x = ev.clientX - r.left; y = ev.clientY - r.top; }
-    else { const t = box.querySelector(`[data-iso="${iso}"]`).getBoundingClientRect(); x = t.left + t.width / 2 - r.left; y = t.top + t.height / 2 - r.top; }
+    else { const el = box.querySelector(`[data-iso="${iso}"]`); if (!el) { x = r.width / 2; y = r.height / 2; } else { const t = el.getBoundingClientRect(); x = t.left + t.width / 2 - r.left; y = t.top + t.height / 2 - r.top; } }
     tip.style.left = Math.min(Math.max(x, 70), r.width - 70) + "px"; tip.style.top = y + "px";
     box.querySelectorAll(".on").forEach((e) => e.classList.remove("on"));
     box.querySelectorAll(`[data-iso="${iso}"]`).forEach((e) => e.classList.add("on"));
