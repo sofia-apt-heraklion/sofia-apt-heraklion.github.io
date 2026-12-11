@@ -989,3 +989,24 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
   .hero-text{position:relative}
   .hero-contact{position:absolute;right:24px;bottom:64px;margin:0;width:340px}
 }
+/* hero contact card: frosted white so it stands out on the photo */
+.hero-contact{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(0,0,0,.18);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.hc-label{color:#4f6f5f}
+.hc-phone{color:#1f1e1c}
+.hc-btn{color:#1f1e1c;border-color:rgba(31,30,28,.28);background:rgba(255,255,255,.55)}
+.hc-btn:hover{background:#fff}
+/* soft pulses around the contact card to draw the eye */
+@keyframes hcPulse{
+  0%{box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 0 rgba(255,255,255,.75)}
+  70%{box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 16px rgba(255,255,255,0)}
+  100%{box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 0 rgba(255,255,255,0)}
+}
+.hero-text>.hero-contact{animation:rise .9s cubic-bezier(.2,.7,.2,1) .48s both,hcPulse 2.4s ease-out 1.6s infinite}
+.hc-phone .ic{transform-origin:50% 50%;animation:hcRing 2.4s ease-in-out 1.6s infinite}
+@keyframes hcRing{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-12deg)}72%{transform:rotate(10deg)}78%{transform:rotate(-8deg)}84%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.hero-text>.hero-contact{animation:none}.hc-phone .ic{animation:none}}
+.hc-btn.hc-book{background:#4f6f5f;border-color:#4f6f5f;color:#fff}
+.hc-btn.hc-book:hover{background:#3f5a4c}
+.hc-btn.hc-book{flex-basis:100%;justify-content:center;min-height:44px;font-size:.92rem}
+.hero-contact{max-width:min(100%,400px)}
+@media (min-width:1200px){.hero-contact{width:340px}}
