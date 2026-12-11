@@ -1108,3 +1108,7 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 .hc-phone .ic{animation-duration:3.6s}
 .hc-btn{background:rgba(255,255,255,.42);border-color:rgba(31,30,28,.18)}
 @media (prefers-reduced-motion:reduce){.hero-text>.hero-contact{animation:none}}
+
+/* "Free this weekend" sits next to the "See the apartments" button */
+.hero-ctas{align-items:center}
+.hero-ctas .freewk{margin-top:0}

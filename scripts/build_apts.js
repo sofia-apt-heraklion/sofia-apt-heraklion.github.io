@@ -135,9 +135,10 @@ for (const l of LANGS) {
       .replace(/<h1>[\s\S]*?<\/h1>/, `<h1>Sofia ${a} | ${bi(l, A.name)}</h1>`)
       .replace(/<p class="lead">[\s\S]*?<\/p>/, `<p class="lead">${bi(l, { en: fill(T.lead.en, { f: A.facts.en }), el: fill(T.lead.el, { f: A.facts.el }), de: fill(T.lead.de, { f: A.facts.de }), fr: fill(T.lead.fr, { f: A.facts.fr }), it: fill(T.lead.it, { f: A.facts.it }) })}</p>`)
       .replace(new RegExp(`\\s*<span class="badge">(?:(?!<\\/span>)[\\s\\S])*?Sofia ${b}<\\/span>`), "")
-      .replace(/<div class="hero-ctas">[\s\S]*?<\/div>/, `<div class="hero-ctas">
+      .replace(/<div class="hero-ctas">[\s\S]*?<div class="freewk" id="freeWk" hidden><\/div>\s*<\/div>/, `<div class="hero-ctas">
       <a class="btn light ghost" href="#sofia-${a}">${bi(l, T.see)}</a>
       <a class="btn light ghost" href="${otherRel}">Sofia ${b} <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="freewk" id="freeWk" hidden></div>
     </div>`);
     h = h.replace(hero, nh);
 
