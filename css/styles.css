@@ -368,7 +368,8 @@ html:not([lang="el"]) .fld>.el,html[lang="el"] .fld>.en{display:none}
 .gwrap .g-all{justify-content:center}
 .qas{align-items:start}
 
-.qas{grid-template-columns:1fr !important;max-width:860px}
+.qas{grid-template-columns:1fr 1fr !important;max-width:1100px;gap:12px 18px}
+@media (max-width:700px){.qas{grid-template-columns:1fr !important}}
 .qa{align-self:start}
 
 /* ===== favourites ===== */
