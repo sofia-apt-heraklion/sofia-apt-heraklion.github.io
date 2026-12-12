@@ -1112,3 +1112,28 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
 /* "Free this weekend" sits next to the "See the apartments" button */
 .hero-ctas{align-items:center}
 .hero-ctas .freewk{margin-top:0}
+
+/* phones: folded extra information with a "Show more" button */
+.fold-btn{display:none}
+@media (max-width:760px){
+  .fold{position:relative;transition:max-height .35s ease}
+  .fold.folded{overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .fold-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:6px 0 14px;padding:10px 16px;border:1px solid var(--line,#e4ded4);border-radius:999px;background:#fffdf9;color:#2f4a3d;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer}
+  .fold-btn[hidden]{display:none}
+  .fold-btn .ic{width:16px;height:16px;transform:rotate(90deg);transition:transform .25s}
+  .fold-btn.open .ic{transform:rotate(-90deg)}
+  .gmap .fold-btn,.hero .fold-btn{background:rgba(255,255,255,.9)}
+  /* the apartment video: smaller on phones */
+  .media video{max-width:240px}
+}
+@media (prefers-reduced-motion:reduce){.fold{transition:none}}
+/* phones: the phone box comes first, "Free this weekend" right after it */
+@media (max-width:860px){
+  .hero-text>.hero-ctas{display:contents}
+  .hero-ctas>.btn{order:2;margin-top:14px;align-self:flex-start}
+  .hero-ctas>.btn+.btn{margin-top:10px}
+  .hero-ctas>.freewk{order:3;margin-top:12px}
+  .hero-text>.hero-contact{order:3}
+  .hero-ctas>.freewk{order:4}
+  .hero-text>.lead{order:5}.hero-text>.hero-badges{order:6}
+}

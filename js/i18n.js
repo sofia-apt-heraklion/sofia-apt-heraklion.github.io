@@ -194,3 +194,5 @@ window.I18N.it.html["Sofia 264 on Airbnb"]="Sofia 264 su Airbnb";
 window.I18N.de.html["10% off"]="10 % günstiger";
 window.I18N.fr.html["10% off"]="−10 %";
 window.I18N.it.html["10% off"]="−10%";
+window.I18N.de.text["Show more"]="Mehr anzeigen";window.I18N.fr.text["Show more"]="Voir plus";window.I18N.it.text["Show more"]="Mostra di più";
+window.I18N.de.text["Show less"]="Weniger anzeigen";window.I18N.fr.text["Show less"]="Voir moins";window.I18N.it.text["Show less"]="Mostra meno";

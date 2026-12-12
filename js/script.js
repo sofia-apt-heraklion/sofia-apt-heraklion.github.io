@@ -67,7 +67,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const mo = new MutationObserver((ms) => { if (!D) return; ms.forEach((m) => { if (m.type === "characterData") { done.delete(m.target); trNode(m.target); } else if (m.type === "attributes") trNode(m.target); else m.addedNodes.forEach(trNode); }); });
   function loadDict(l) {
     if (window.I18N) return Promise.resolve(window.I18N[l]);
-    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=13"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=14"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
   }
   async function setLang(l, save) {
     if (!LANGS[l]) l = "en";
@@ -603,7 +603,7 @@ form.addEventListener("submit", async (e) => {
   }
   if (first) {
     const box = fieldOf(first), msgEl = first === "dates" ? box.nextElementSibling : box.querySelector(".fld-err");
-    toast(msgEl ? msgEl.textContent.trim() : t("Please check the form", "Ελέγξτε τη φόρμα"));
+    setTimeout(() => toast(msgEl ? msgEl.textContent.trim() : t("Please check the form", "Ελέγξτε τη φόρμα")), 30);   // after the message has been translated
     box.scrollIntoView({ behavior: "smooth", block: "center" });
     const inp = { dates: fin, guests: fg, name: fe["name"], email: fe["email"], phone: fe["phone"], msg: fe["msg"] }[first];
     if (inp && first !== "dates") setTimeout(() => inp.focus({ preventScroll: true }), 300);
@@ -1290,3 +1290,46 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("c
   window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 }));
+
+/* ---------- phones: long extra information starts folded and opens with "Show more" ---------- */
+(() => {
+  const mq = matchMedia("(max-width:760px)");
+  const parts = [];
+  // wrap one or more neighbouring elements in a fold that shows `h` pixels until opened
+  function fold(els, h) {
+    els = els.filter(Boolean); if (!els.length || els[0].closest(".fold")) return;
+    const box = document.createElement("div"); box.className = "fold";
+    els[0].before(box); els.forEach((e) => box.appendChild(e));
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "fold-btn";
+    btn.innerHTML = `<span class="fold-t"></span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg>`;
+    box.after(btn);
+    const p = { box, btn, h, open: false };
+    btn.addEventListener("click", () => {
+      p.open = !p.open; apply(p);
+      if (!p.open) { const top = box.getBoundingClientRect().top; if (top < 70) window.scrollBy({ top: top - 90 }); }
+    });
+    parts.push(p);
+  }
+  function apply(p) {
+    const on = mq.matches && !p.open;
+    p.box.classList.toggle("folded", on);
+    p.box.style.maxHeight = on ? p.h + "px" : "";
+    p.btn.hidden = !mq.matches;
+    p.btn.setAttribute("aria-expanded", String(p.open));
+    p.btn.classList.toggle("open", p.open);
+    p.btn.querySelector(".fold-t").textContent = p.open ? t("Show less", "Λιγότερα") : t("Show more", "Δείτε περισσότερα");
+  }
+  document.querySelectorAll('.apt[id^="sofia-"] .cols > div:first-child').forEach((col) => {
+    const ps = col.querySelectorAll(":scope > p.body");
+    fold([ps[1], col.querySelector(":scope > ul.list"), col.querySelector(":scope > details.more")], 150);
+  });
+  fold([document.querySelector(".why .perks")], 330);
+  fold([document.querySelector("#location .loc-more .loc-groups")], 170);
+  fold([document.querySelector("#arrive .arr-grid")], 290);
+  fold([document.querySelector("#arrive .tips")], 230);
+  fold([document.querySelector("#guests .gm-grid")], 190);
+  const all = () => parts.forEach(apply);
+  all();
+  mq.addEventListener ? mq.addEventListener("change", all) : mq.addListener(all);
+  document.addEventListener("langchange", () => setTimeout(all, 0));
+})();

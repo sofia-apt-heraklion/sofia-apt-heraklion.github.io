@@ -18,7 +18,7 @@ const APT = {
     other: 264, img: "images/sofia-164/living_kitchen", rating: "4.98",
     airbnb: "https://airbnb.gr/h/sofia164",
     name: {   // the listing's name as it is on Airbnb in each language
-      en: "Cozy City Apt by Georgiadis Park", el: "Άνετο & κομψό, κοντά στο κέντρο",
+      en: "Lux & Cozy City Apt by Old Town", el: "Άνετο & κομψό, κοντά στο κέντρο",
       de: "Gemütliche Stadtwohnung am Georgiadis-Park", fr: "Appartement cosy près du parc Georgiadis", it: "Accogliente appartamento vicino al parco Georgiadis" },
     facts: {
       en: "45 m², 1 bedroom, up to 4 guests, next to Georgiadis Park",
@@ -107,7 +107,7 @@ for (const l of LANGS) {
       .replace(/<script type="application\/ld\+json" id="ld-faq">[\s\S]*?<\/script>\s*/, "");
     const biz = ld0["@graph"].find((n) => n["@type"] === "LodgingBusiness");
     const apt = JSON.parse(JSON.stringify(biz.containsPlace.find((p) => p.name === `Sofia ${a}`)));
-    apt.url = pageUrl; apt.name = `Sofia ${a} | ${nameL}`; apt.alternateName = [`Sofia ${a}`, `Sofia ${a} ${T.city[l]}`];
+    apt.url = pageUrl; apt.name = `Sofia ${a} | ${nameL}`; apt.alternateName = [`Sofia ${a}`, `Sofia ${a} ${T.city[l]}`, ...new Set(Object.values(A.name).map((n) => `Sofia ${a} | ${n}`))];
     apt.image = img; apt.telephone = PHONE; apt.address = biz.address; apt.geo = biz.geo;
     apt.containedInPlace = { "@id": biz["@id"] }; apt.inLanguage = l === "en" ? "en" : l;
     const ld = { "@context": "https://schema.org", "@graph": [
