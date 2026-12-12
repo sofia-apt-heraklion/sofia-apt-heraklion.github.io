@@ -1138,3 +1138,5 @@ html.map-in-view .totop{opacity:0!important;pointer-events:none!important}
   .hero-ctas>.freewk{order:4}
   .hero-text>.lead{order:5}.hero-text>.hero-badges{order:6}
 }
+.qa-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.qa-col .qa{align-self:stretch}

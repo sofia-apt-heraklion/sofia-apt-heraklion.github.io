@@ -1333,3 +1333,21 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("c
   mq.addEventListener ? mq.addEventListener("change", all) : mq.addListener(all);
   document.addEventListener("langchange", () => setTimeout(all, 0));
 })();
+
+/* ---------- FAQ: two independent columns on wide screens ---------- */
+(() => {
+  const box = document.querySelector(".qas");
+  if (!box) return;
+  const items = [...box.querySelectorAll(".qa")];
+  const mq = matchMedia("(min-width:701px)");
+  const lay = () => {
+    box.textContent = "";
+    if (mq.matches) {
+      const cols = [document.createElement("div"), document.createElement("div")];
+      cols.forEach((c) => { c.className = "qa-col"; box.appendChild(c); });
+      items.forEach((q, i) => cols[i % 2].appendChild(q));
+    } else items.forEach((q) => box.appendChild(q));
+  };
+  lay();
+  mq.addEventListener ? mq.addEventListener("change", lay) : mq.addListener(lay);
+})();
