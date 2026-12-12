@@ -52,12 +52,12 @@ const T = {   // short texts, per language
     de: "Buchen Sie {n} direkt bei den Gastgebern, 10 % günstiger als bei Airbnb: Anruf, Viber oder SMS {p}. {f}, 10 Gehminuten von der Altstadt Heraklions.",
     fr: "Réservez {n} directement auprès des hôtes, 10 % moins cher que sur Airbnb : appel, Viber ou SMS {p}. {f}, à 10 min à pied de la vieille ville d’Héraklion.",
     it: "Prenota {n} direttamente con gli host e paghi il 10% in meno che su Airbnb: chiamata, Viber o SMS {p}. {f}, a 10 minuti a piedi dal centro storico di Heraklion." },
-  lead: {
-    en: "{f}. Book directly with us and pay 10% less than on Airbnb: call, send a Viber or SMS, or ask for your dates below.",
-    el: "{f}. Κλείστε απευθείας μαζί μας και πληρώστε 10% λιγότερο από το Airbnb: τηλεφωνήστε, στείλτε Viber ή SMS, ή ζητήστε τις ημερομηνίες σας παρακάτω.",
-    de: "{f}. Buchen Sie direkt bei uns und zahlen Sie 10 % weniger als bei Airbnb: rufen Sie an, schreiben Sie per Viber oder SMS, oder fragen Sie unten nach Ihren Daten.",
-    fr: "{f}. Réservez directement chez nous et payez 10 % de moins que sur Airbnb : appelez, écrivez sur Viber ou par SMS, ou demandez vos dates ci-dessous.",
-    it: "{f}. Prenota direttamente con noi e paghi il 10% in meno che su Airbnb: chiamaci, scrivici su Viber o SMS, oppure chiedi le tue date qui sotto." },
+  lead: {   // the phone number is written out so Google can show it under the page title
+    en: "{f}. Book directly with us and pay 10% less than on Airbnb: call or Viber +30 697 277 7487, or ask for your dates below.",
+    el: "{f}. Κλείστε απευθείας μαζί μας και πληρώστε 10% λιγότερο από το Airbnb: τηλέφωνο ή Viber 697 277 7487, ή ζητήστε τις ημερομηνίες σας παρακάτω.",
+    de: "{f}. Buchen Sie direkt bei uns und zahlen Sie 10 % weniger als bei Airbnb: Anruf oder Viber +30 697 277 7487, oder fragen Sie unten nach Ihren Daten.",
+    fr: "{f}. Réservez directement chez nous et payez 10 % de moins que sur Airbnb : appel ou Viber au +30 697 277 7487, ou demandez vos dates ci-dessous.",
+    it: "{f}. Prenota direttamente con noi e paghi il 10% in meno che su Airbnb: chiamata o Viber al +30 697 277 7487, oppure chiedi le tue date qui sotto." },
   see:    { en: "Photos & details", el: "Φωτογραφίες & λεπτομέρειες", de: "Fotos & Details", fr: "Photos et détails", it: "Foto e dettagli" },
   next:   { en: "Next door, in the same building", el: "Στην ίδια πολυκατοικία", de: "Im selben Haus", fr: "Dans le même immeuble", it: "Nello stesso edificio" },
   home:   { en: "Both apartments", el: "Και τα δύο διαμερίσματα", de: "Beide Wohnungen", fr: "Les deux appartements", it: "Entrambi gli appartamenti" }
