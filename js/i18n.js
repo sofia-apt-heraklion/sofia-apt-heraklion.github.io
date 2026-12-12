@@ -196,3 +196,13 @@ window.I18N.fr.html["10% off"]="−10 %";
 window.I18N.it.html["10% off"]="−10%";
 window.I18N.de.text["Show more"]="Mehr anzeigen";window.I18N.fr.text["Show more"]="Voir plus";window.I18N.it.text["Show more"]="Mostra di più";
 window.I18N.de.text["Show less"]="Weniger anzeigen";window.I18N.fr.text["Show less"]="Voir moins";window.I18N.it.text["Show less"]="Mostra meno";
+
+window.I18N.de.html["Knossos from Heraklion"]="Knossos ab Heraklion";
+window.I18N.de.html["Day trips from Heraklion"]="Tagesausflüge ab Heraklion";
+window.I18N.de.html["What to eat in Heraklion"]="Essen in Heraklion";
+window.I18N.fr.html["Knossos from Heraklion"]="Cnossos depuis Héraklion";
+window.I18N.fr.html["Day trips from Heraklion"]="Excursions depuis Héraklion";
+window.I18N.fr.html["What to eat in Heraklion"]="Que manger à Héraklion";
+window.I18N.it.html["Knossos from Heraklion"]="Cnosso da Heraklion";
+window.I18N.it.html["Day trips from Heraklion"]="Gite da Heraklion";
+window.I18N.it.html["What to eat in Heraklion"]="Cosa mangiare a Heraklion";
