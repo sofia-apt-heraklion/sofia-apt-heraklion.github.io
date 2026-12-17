@@ -1,5 +1,5 @@
-/* Builds the language pages el/, de/, fr/, it/ from index.html.
-   German, French and Italian texts come from js/i18n.js; Greek is already in index.html.
+/* Builds the language pages el/, de/, fr/, it/, es/ from index.html.
+   German, French, Italian and Spanish texts come from js/i18n.js; Greek is already in index.html.
    Run: node scripts/build_langs.js && node scripts/build_apts.js   (the "Build language pages" GitHub Action runs both on every change) */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
@@ -35,7 +35,11 @@ const META = {
   it: { locale: "it_IT",
     title: "Sofia Apartments · Appartamenti in affitto a Heraklion, Creta",
     desc: "Due appartamenti ristrutturati accanto al parco Georgiadis, a 10 minuti a piedi dal centro di Heraklion. Wi-Fi in fibra, aria condizionata, self check-in.",
-    og: "Sofia 164 e Sofia 264: due appartamenti ristrutturati accanto al parco Georgiadis, a 10 minuti a piedi dal centro storico." }
+    og: "Sofia 164 e Sofia 264: due appartamenti ristrutturati accanto al parco Georgiadis, a 10 minuti a piedi dal centro storico." },
+  es: { locale: "es_ES",
+    title: "Sofia Apartments · Apartamentos en alquiler en Heraklion, Creta",
+    desc: "Dos apartamentos renovados junto al parque Georgiadis, a 10 minutos a pie del casco antiguo de Heraklion. Wi-Fi de fibra, aire acondicionado, llegada autónoma. Superhost, 4,98.",
+    og: "Sofia 164 y Sofia 264: dos apartamentos renovados junto al parque Georgiadis, a 10 minutos a pie del casco antiguo." }
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -88,7 +92,7 @@ const setFaq = (html, json) => json ? html.replace(/<script type="application\/l
 { const upd = setFaq(src, faqLd(src, "el", "en"));
   if (upd !== src) { fs.writeFileSync(path.join(ROOT, "index.html"), upd); console.log("index.html FAQ data updated"); } }
 
-for (const l of ["el", "de", "fr", "it"]) {
+for (const l of ["el", "de", "fr", "it", "es"]) {
   let h = src, missing = 0;
   if (l !== "el") { const r = translate(h, I18N[l]); h = r.html; missing = r.missing; }
   h = translateAttrs(h, l);

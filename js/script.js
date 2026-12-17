@@ -14,7 +14,7 @@ const CONTACT = {
 };
 
 /* ---------- language: English and Greek are in the page; German, French, Italian come from js/i18n.js ---------- */
-const LANGS = { en: ["EN", "en-GB"], el: ["ΕΛ", "el-GR"], de: ["DE", "de-DE"], fr: ["FR", "fr-FR"], it: ["IT", "it-IT"] };
+const LANGS = { en: ["EN", "en-GB"], el: ["ΕΛ", "el-GR"], de: ["DE", "de-DE"], fr: ["FR", "fr-FR"], it: ["IT", "it-IT"], es: ["ES", "es-ES"] };
 const ROOT = document.documentElement.dataset.root || "";          // "../" on the language pages
 const PAGE_LANG = document.documentElement.dataset.pageLang || "en";
 const curLang = () => document.documentElement.lang;
@@ -67,7 +67,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   const mo = new MutationObserver((ms) => { if (!D) return; ms.forEach((m) => { if (m.type === "characterData") { done.delete(m.target); trNode(m.target); } else if (m.type === "attributes") trNode(m.target); else m.addedNodes.forEach(trNode); }); });
   function loadDict(l) {
     if (window.I18N) return Promise.resolve(window.I18N[l]);
-    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=15"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "js/i18n.js?v=16"; s.onload = () => res(window.I18N && window.I18N[l]); s.onerror = () => res(null); document.head.appendChild(s); });
   }
   async function setLang(l, save) {
     if (!LANGS[l]) l = "en";
@@ -85,7 +85,7 @@ const LOCALE = () => (LANGS[curLang()] || LANGS.en)[1];
   }
   const open = (o) => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
   btn.addEventListener("click", (e) => { e.stopPropagation(); open(menu.hidden); });
-  // each language has its own page: / (English), /el/, /de/, /fr/, /it/
+  // each language has its own page: / (English), /el/, /de/, /fr/, /it/, /es/
   const SUB = document.documentElement.dataset.sub || "";              // "sofia-164/" on an apartment page
   const urlFor = (l) => new URL(ROOT + (l === "en" ? "" : l + "/") + SUB, location.href).href + location.hash;
   menu.addEventListener("click", (e) => {
@@ -367,7 +367,7 @@ function buildCC() {
   if (keep) ccSel.value = keep;
   else {
     // Greek page → Greece; otherwise the country of the visitor's browser, else the page language's country
-    const fromLang = { el: "GR", de: "DE", fr: "FR", it: "IT", en: "GB" }[lang] || "GR";
+    const fromLang = { el: "GR", de: "DE", fr: "FR", it: "IT", es: "ES", en: "GB" }[lang] || "GR";
     let region = null;
     // English page: any browser region (en-US → +1, de-DE → +49); other pages: only a browser region in the same language (de-AT → +43)
     (navigator.languages || [navigator.language || ""]).some((l) => { const m = /^([a-z]{2,3})-([A-Z]{2})$/i.exec(l || ""); if (m && (lang === "en" || m[1].toLowerCase() === lang)) { region = m[2].toUpperCase(); return true; } return false; });
@@ -613,7 +613,7 @@ form.addEventListener("submit", async (e) => {
   const name = fe["name"].value.trim(), email = fe["email"].value.trim(), phone = checkPhone().e164, msg = fe["msg"].value.trim(), n = nights();
   const apt = fe["apt"].value;
   const fmt = (v) => new Date(v).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-  const langName = { en: "English", el: "Greek", de: "German", fr: "French", it: "Italian" }[curLang()] || curLang();
+  const langName = { en: "English", el: "Greek", de: "German", fr: "French", it: "Italian", es: "Spanish" }[curLang()] || curLang();
   const data = {
     _subject: `Booking request: ${apt}, ${fin.value} to ${fout.value} (${name})`,
     _cc: ["iasonas.mast", "gmail.com"].join("@"),

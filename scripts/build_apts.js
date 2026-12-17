@@ -8,7 +8,7 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://sofia-apartments-heraklion.gr/";
-const LANGS = ["en", "el", "de", "fr", "it"];
+const LANGS = ["en", "el", "de", "fr", "it", "es"];
 const PHONE = "+30 697 277 7487";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -19,48 +19,50 @@ const APT = {
     airbnb: "https://airbnb.gr/h/sofia164",
     name: {   // the listing's name as it is on Airbnb in each language
       en: "Lux & Cozy City Apt by Old Town", el: "Άνετο & κομψό, κοντά στο κέντρο",
-      de: "Gemütliche Stadtwohnung am Georgiadis-Park", fr: "Appartement cosy près du parc Georgiadis", it: "Accogliente appartamento vicino al parco Georgiadis" },
+      de: "Gemütliche Stadtwohnung am Georgiadis-Park", fr: "Appartement cosy près du parc Georgiadis", it: "Accogliente appartamento vicino al parco Georgiadis", es: "Apartamento acogedor junto al parque Georgiadis" },
     facts: {
       en: "45 m², 1 bedroom, up to 4 guests, next to Georgiadis Park",
       el: "45 τ.μ., 1 υπνοδωμάτιο, έως 4 άτομα, δίπλα στο Πάρκο Γεωργιάδη",
       de: "45 m², 1 Schlafzimmer, bis zu 4 Gäste, am Georgiadis-Park",
       fr: "45 m², 1 chambre, jusqu’à 4 personnes, à côté du parc Georgiadis",
-      it: "45 m², 1 camera, fino a 4 ospiti, accanto al parco Georgiadis" },
-    alt: { en: "Living room and kitchen at Sofia 164", el: "Σαλόνι και κουζίνα στο Sofia 164", de: "Wohnzimmer und Küche im Sofia 164", fr: "Séjour et cuisine du Sofia 164", it: "Soggiorno e cucina del Sofia 164" }
+      it: "45 m², 1 camera, fino a 4 ospiti, accanto al parco Georgiadis", es: "45 m², 1 dormitorio, hasta 4 huéspedes, junto al parque Georgiadis" },
+    alt: { en: "Living room and kitchen at Sofia 164", el: "Σαλόνι και κουζίνα στο Sofia 164", de: "Wohnzimmer und Küche im Sofia 164", fr: "Séjour et cuisine du Sofia 164", it: "Soggiorno e cucina del Sofia 164", es: "Salón y cocina de Sofia 164" }
   },
   264: {
     other: 164, img: "images/sofia-264/open_plan", rating: "4.95",
     airbnb: "https://airbnb.gr/h/sofia264",
     name: {
       en: "Modern 2BR Park View Apt by Old Town", el: "2άρι με θέα πάρκο, κοντά στο κέντρο",
-      de: "Moderne 2-Zimmer-Wohnung mit Parkblick nahe der Altstadt", fr: "Appartement moderne 2 chambres vue parc près de la vieille ville", it: "Moderno bilocale con vista parco vicino al centro storico" },
+      de: "Moderne 2-Zimmer-Wohnung mit Parkblick nahe der Altstadt", fr: "Appartement moderne 2 chambres vue parc près de la vieille ville", it: "Moderno bilocale con vista parco vicino al centro storico", es: "Moderno 2 dormitorios con vista al parque cerca del casco antiguo" },
     facts: {
       en: "65 m², 2 bedrooms, up to 6 guests, balcony with a park view",
       el: "65 τ.μ., 2 υπνοδωμάτια, έως 6 άτομα, μπαλκόνι με θέα στο πάρκο",
       de: "65 m², 2 Schlafzimmer, bis zu 6 Gäste, Balkon mit Parkblick",
       fr: "65 m², 2 chambres, jusqu’à 6 personnes, balcon avec vue sur le parc",
-      it: "65 m², 2 camere, fino a 6 ospiti, balcone con vista sul parco" },
-    alt: { en: "Bright open-plan living room at Sofia 264", el: "Φωτεινό ενιαίο σαλόνι στο Sofia 264", de: "Helles offenes Wohnzimmer im Sofia 264", fr: "Séjour lumineux et ouvert du Sofia 264", it: "Luminoso open space del Sofia 264" }
+      it: "65 m², 2 camere, fino a 6 ospiti, balcone con vista sul parco", es: "65 m², 2 dormitorios, hasta 6 huéspedes, balcón con vista al parque" },
+    alt: { en: "Bright open-plan living room at Sofia 264", el: "Φωτεινό ενιαίο σαλόνι στο Sofia 264", de: "Helles offenes Wohnzimmer im Sofia 264", fr: "Séjour lumineux et ouvert du Sofia 264", it: "Luminoso open space del Sofia 264", es: "Salón abierto y luminoso de Sofia 264" }
   }
 };
 const T = {   // short texts, per language
-  city:    { en: "Heraklion", el: "Ηράκλειο", de: "Heraklion", fr: "Héraklion", it: "Heraklion" },
-  direct:  { en: "Book direct −10%", el: "Απευθείας −10%", de: "Direkt −10 %", fr: "En direct −10 %", it: "Diretto −10%" },
+  city:    { en: "Heraklion", el: "Ηράκλειο", de: "Heraklion", fr: "Héraklion", it: "Heraklion", es: "Heraklion" },
+  direct:  { en: "Book direct −10%", el: "Απευθείας −10%", de: "Direkt −10 %", fr: "En direct −10 %", it: "Diretto −10%", es: "Directo −10%" },
   desc: {   // {n} apartment, {f} facts, {p} phone
     en: "Book {n} directly with the hosts and pay 10% less than on Airbnb: call, Viber or SMS {p}. {f}, 10 min walk from the old town of Heraklion.",
     el: "Κλείστε το {n} απευθείας με εμάς και πληρώστε 10% λιγότερο από το Airbnb: τηλέφωνο, Viber ή SMS {p}. {f}, 10 λεπτά με τα πόδια από το κέντρο του Ηρακλείου.",
     de: "Buchen Sie {n} direkt bei den Gastgebern, 10 % günstiger als bei Airbnb: Anruf, Viber oder SMS {p}. {f}, 10 Gehminuten von der Altstadt Heraklions.",
     fr: "Réservez {n} directement auprès des hôtes, 10 % moins cher que sur Airbnb : appel, Viber ou SMS {p}. {f}, à 10 min à pied de la vieille ville d’Héraklion.",
-    it: "Prenota {n} direttamente con gli host e paghi il 10% in meno che su Airbnb: chiamata, Viber o SMS {p}. {f}, a 10 minuti a piedi dal centro storico di Heraklion." },
+    it: "Prenota {n} direttamente con gli host e paghi il 10% in meno che su Airbnb: chiamata, Viber o SMS {p}. {f}, a 10 minuti a piedi dal centro storico di Heraklion.",
+    es: "Reserva {n} directamente con los anfitriones y paga un 10% menos que en Airbnb: llamada, Viber o SMS {p}. {f}, a 10 min a pie del casco antiguo de Heraklion." },
   lead: {   // the phone number is written out so Google can show it under the page title
     en: "{f}. Book directly with us and pay 10% less than on Airbnb: call or Viber +30 697 277 7487, or ask for your dates below.",
     el: "{f}. Κλείστε απευθείας μαζί μας και πληρώστε 10% λιγότερο από το Airbnb: τηλέφωνο ή Viber 697 277 7487, ή ζητήστε τις ημερομηνίες σας παρακάτω.",
     de: "{f}. Buchen Sie direkt bei uns und zahlen Sie 10 % weniger als bei Airbnb: Anruf oder Viber +30 697 277 7487, oder fragen Sie unten nach Ihren Daten.",
     fr: "{f}. Réservez directement chez nous et payez 10 % de moins que sur Airbnb : appel ou Viber au +30 697 277 7487, ou demandez vos dates ci-dessous.",
-    it: "{f}. Prenota direttamente con noi e paghi il 10% in meno che su Airbnb: chiamata o Viber al +30 697 277 7487, oppure chiedi le tue date qui sotto." },
-  see:    { en: "Photos & details", el: "Φωτογραφίες & λεπτομέρειες", de: "Fotos & Details", fr: "Photos et détails", it: "Foto e dettagli" },
-  next:   { en: "Next door, in the same building", el: "Στην ίδια πολυκατοικία", de: "Im selben Haus", fr: "Dans le même immeuble", it: "Nello stesso edificio" },
-  home:   { en: "Both apartments", el: "Και τα δύο διαμερίσματα", de: "Beide Wohnungen", fr: "Les deux appartements", it: "Entrambi gli appartamenti" }
+    it: "{f}. Prenota direttamente con noi e paghi il 10% in meno che su Airbnb: chiamata o Viber al +30 697 277 7487, oppure chiedi le tue date qui sotto.",
+    es: "{f}. Reserva directamente con nosotros y paga un 10% menos que en Airbnb: llamada o Viber al +30 697 277 7487, o pide tus fechas aquí abajo." },
+  see:    { en: "Photos & details", el: "Φωτογραφίες & λεπτομέρειες", de: "Fotos & Details", fr: "Photos et détails", it: "Foto e dettagli", es: "Fotos y detalles" },
+  next:   { en: "Next door, in the same building", el: "Στην ίδια πολυκατοικία", de: "Im selben Haus", fr: "Dans le même immeuble", it: "Nello stesso edificio", es: "En el mismo edificio" },
+  home:   { en: "Both apartments", el: "Και τα δύο διαμερίσματα", de: "Beide Wohnungen", fr: "Les deux appartements", it: "Entrambi gli appartamenti", es: "Los dos apartamentos" }
 };
 /* the page shows English or Greek with CSS; German, French and Italian pages put their text in the "en" place */
 const amp = (s) => s.replace(/&(?!amp;)/g, "&amp;");
@@ -133,7 +135,7 @@ for (const l of LANGS) {
     let nh = hero
       .replace(/<img [^>]*class="hero-img"[^>]*>/, `<img width="2000" height="1500" class="hero-img" src="${pre}${A.img}.webp" srcset="${pre}${A.img}-800.webp 800w, ${pre}${A.img}-1200.webp 1200w, ${pre}${A.img}.webp 2000w" sizes="100vw" fetchpriority="high" alt="${esc(A.alt[l])}">`)
       .replace(/<h1>[\s\S]*?<\/h1>/, `<h1>Sofia ${a} | ${bi(l, A.name)}</h1>`)
-      .replace(/<p class="lead">[\s\S]*?<\/p>/, `<p class="lead">${bi(l, { en: fill(T.lead.en, { f: A.facts.en }), el: fill(T.lead.el, { f: A.facts.el }), de: fill(T.lead.de, { f: A.facts.de }), fr: fill(T.lead.fr, { f: A.facts.fr }), it: fill(T.lead.it, { f: A.facts.it }) })}</p>`)
+      .replace(/<p class="lead">[\s\S]*?<\/p>/, `<p class="lead">${bi(l, { en: fill(T.lead.en, { f: A.facts.en }), el: fill(T.lead.el, { f: A.facts.el }), de: fill(T.lead.de, { f: A.facts.de }), fr: fill(T.lead.fr, { f: A.facts.fr }), it: fill(T.lead.it, { f: A.facts.it }), es: fill(T.lead.es, { f: A.facts.es }) })}</p>`)
       .replace(new RegExp(`\\s*<span class="badge">(?:(?!<\\/span>)[\\s\\S])*?Sofia ${b}<\\/span>`), "")
       .replace(/<div class="hero-ctas">[\s\S]*?<div class="freewk" id="freeWk" hidden><\/div>\s*<\/div>/, `<div class="hero-ctas">
       <a class="btn light ghost" href="#sofia-${a}">${bi(l, T.see)}</a>
